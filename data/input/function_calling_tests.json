@@ -1,0 +1,530 @@
+[
+  {
+    "prompt": "Interroge campagne promo"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de campagne_promo (id_client)"
+  },
+  {
+    "prompt": "Interroge collection summary 15 days"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de collection_summary_15_days (id_client)"
+  },
+  {
+    "prompt": "Interroge collection summary 15 days staging"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de collection_summary_15_days_staging (id_client)"
+  },
+  {
+    "prompt": "Interroge current promo"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de current_promo (id_client)"
+  },
+  {
+    "prompt": "Quelles sont les données de la dimension clients ?"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de dim_clients (id_client, num_formulaire, est_actif)"
+  },
+  {
+    "prompt": "Interroge fct clients daily"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de fct_clients_daily (date_transaction, id_client)"
+  },
+  {
+    "prompt": "Interroge fct commercial daily"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de fct_commercial_daily (id_client)"
+  },
+  {
+    "prompt": "Interroge fct commissions super go"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de fct_commissions_super_go (village, nb_ventes)"
+  },
+  {
+    "prompt": "Interroge fct invoices daily"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de fct_invoices_daily (date_transaction, montant_ttc_total)"
+  },
+  {
+    "prompt": "Interroge fct sites daily"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de fct_sites_daily (date_transaction, fk_site)"
+  },
+  {
+    "prompt": "Prépare les données client daily enriched"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_daily_enriched (id_client)"
+  },
+  {
+    "prompt": "Prépare les données client dimensions"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_dimensions (id_client)"
+  },
+  {
+    "prompt": "Prépare les données client fiscal daily"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_fiscal_daily (id_client)"
+  },
+  {
+    "prompt": "Prépare les données client master"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_master (id_client, fk_profil_conso_0, fk_profil_conso)"
+  },
+  {
+    "prompt": "Prépare les données client profile history"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_profile_history (id_client, fk_profil_conso, profil_depuis)"
+  },
+  {
+    "prompt": "Prépare les données client tax cascade"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_client_tax_cascade (id_client)"
+  },
+  {
+    "prompt": "Prépare les données daily client activity"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_daily_client_activity (id_client)"
+  },
+  {
+    "prompt": "Prépare les données daily transactions preagg"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_daily_transactions_preagg (id_client)"
+  },
+  {
+    "prompt": "Prépare les données depenses enrichies"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_depenses_enrichies (tickets_id)"
+  },
+  {
+    "prompt": "Prépare les données ecritures sage depenses"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_ecritures_sage_depenses (ordre)"
+  },
+  {
+    "prompt": "Prépare les données ecritures sage frais general"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_ecritures_sage_frais_general (id_client)"
+  },
+  {
+    "prompt": "Prépare les données ecritures sage frais village"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_ecritures_sage_frais_village (id_client)"
+  },
+  {
+    "prompt": "Prépare les données frais totaux tickets"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_frais_totaux_tickets (id_client)"
+  },
+  {
+    "prompt": "Prépare les données monthly client totals"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_monthly_client_totals (id_client)"
+  },
+  {
+    "prompt": "Prépare les données transaction client mapping"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_transaction_client_mapping (id_client_resolved, match_type, match_quality)"
+  },
+  {
+    "prompt": "Prépare les données transactions enriched"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de int_transactions_enriched (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport base prospects mr"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_base_prospects_mr (clientnumber)"
+  },
+  {
+    "prompt": "Donne-moi le rapport congelo suivi conso"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_congelo_suivi_conso (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport conso msisdn clients"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_conso_msisdn_clients (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport conso villages"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_conso_villages (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport daily duo"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_daily_duo (id_client, campagne)"
+  },
+  {
+    "prompt": "Donne-moi le rapport daily funnel"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_daily_funnel (jour)"
+  },
+  {
+    "prompt": "Donne-moi le rapport daily prospects"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_daily_prospects (jour, prospects)"
+  },
+  {
+    "prompt": "Donne-moi le rapport daily ventes"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_daily_ventes (origine_vente)"
+  },
+  {
+    "prompt": "Donne-moi le rapport decim campaign"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_decim_campaign (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport ecritures sage depenses"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_ecritures_sage_depenses (tickets_id, ordre)"
+  },
+  {
+    "prompt": "Donne-moi le rapport ecritures sage frais general"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_ecritures_sage_frais_general (tickets_id)"
+  },
+  {
+    "prompt": "Donne-moi le rapport ecritures sage frais village"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_ecritures_sage_frais_village (tickets_id, ordre)"
+  },
+  {
+    "prompt": "Donne-moi le rapport frais montant total"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_frais_montant_total (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport prospects ventes village date"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_prospects_ventes_village_date (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport sage export output"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_sage_export_output (tickets_id, ordre)"
+  },
+  {
+    "prompt": "Donne-moi le rapport suivi conso msisdn"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_suivi_conso_msisdn (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport super go daily sub"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_super_go_daily_sub (jour)"
+  },
+  {
+    "prompt": "Donne-moi le rapport super go mes"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_super_go_mes (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport super go sub village"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_super_go_sub_village (id_client)"
+  },
+  {
+    "prompt": "Donne-moi le rapport super go suivi"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de mart_super_go_suivi (id_client)"
+  },
+  {
+    "prompt": "Interroge payment schedule"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de payment_schedule (id_client)"
+  },
+  {
+    "prompt": "Interroge payment schedule staging"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de payment_schedule_staging (id_client)"
+  },
+  {
+    "prompt": "Interroge pricing"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de pricing (id_client)"
+  },
+  {
+    "prompt": "Charge le staging clients"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_clients (id_client, num_formulaire, date_en_service)"
+  },
+  {
+    "prompt": "Charge le staging cours change"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_cours_change (fk_date)"
+  },
+  {
+    "prompt": "Charge le staging depenses tickets"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_depenses_tickets (id)"
+  },
+  {
+    "prompt": "Charge le staging dim activites upya"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_activites_upya (id_activite)"
+  },
+  {
+    "prompt": "Charge le staging dim annee client"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_annee_client (id_annee)"
+  },
+  {
+    "prompt": "Charge le staging dim budget energy"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_budget_energy (id_budget)"
+  },
+  {
+    "prompt": "Charge le staging dim categories"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_categories (id_categorie)"
+  },
+  {
+    "prompt": "Charge le staging dim mois"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_mois (closing_month_wl, id_mois)"
+  },
+  {
+    "prompt": "Charge le staging dim phases deploy"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_phases_deploy (id_phase, libelle_phase)"
+  },
+  {
+    "prompt": "Charge le staging dim profils conso"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_profils_conso (id_profil)"
+  },
+  {
+    "prompt": "Charge le staging dim sites"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_dim_sites (id_site, fk_phase)"
+  },
+  {
+    "prompt": "Charge le staging frais divers tickets"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_frais_divers_tickets (id_client)"
+  },
+  {
+    "prompt": "Charge le staging profils conso"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_profils_conso (id_client)"
+  },
+  {
+    "prompt": "Charge le staging promotions"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_promotions (id_client)"
+  },
+  {
+    "prompt": "Charge le staging sites"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_sites (id_site, code_site)"
+  },
+  {
+    "prompt": "Charge le staging transactions"
+  },
+  {
+    "prompt": "J'ai besoin des lignes de stg_transactions (id_client)"
+  },
+  {
+    "prompt": "Lance adv"
+  },
+  {
+    "prompt": "Exécute la run-operation run_adv"
+  },
+  {
+    "prompt": "Lance calcul commissions pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_calcul_commissions avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance coupons pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_coupons_tables avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance daily conso pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_daily_conso_tables avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance daily reports"
+  },
+  {
+    "prompt": "Exécute la run-operation run_daily_reports"
+  },
+  {
+    "prompt": "Lance daily visites pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_daily_visites_tables avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance echeancier pour periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_echeancier_tables avec periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance fact sites tours pour periode=2026-11"
+  },
+  {
+    "prompt": "Exécute la run-operation run_fact_sites_tours avec periode=2026-11"
+  },
+  {
+    "prompt": "Lance historique palier pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_historique_palier avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance liste prospects pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_liste_prospects_tables avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance maj clients inactifs pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_maj_clients_inactifs avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance maj debut mois"
+  },
+  {
+    "prompt": "Exécute la run-operation run_maj_debut_mois"
+  },
+  {
+    "prompt": "Lance migration flag pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_migration_flag avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance new fact client pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_new_fact_client avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance new fact sites"
+  },
+  {
+    "prompt": "Exécute la run-operation run_new_fact_sites"
+  },
+  {
+    "prompt": "Lance new fiches clients pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_new_fiches_clients avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance notifications upgrade pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_notifications_upgrade_tables avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance recouvrement pour periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_recouvrement_tables avec periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance suivi produit pour produit=BC_SUPER_GO, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_suivi_produit_tables avec produit=BC_SUPER_GO, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance suivi produits complet pour date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_suivi_produits_complet avec date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance suivi promo complet pour periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_suivi_promo_complet avec periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance suivi promo pour periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_suivi_promo_tables avec periode=2026-11, date_fin=2026-12-05"
+  },
+  {
+    "prompt": "Lance suivi stock pour date_jour=2026-12-05"
+  },
+  {
+    "prompt": "Exécute la run-operation run_suivi_stock avec date_jour=2026-12-05"
+  }
+]
