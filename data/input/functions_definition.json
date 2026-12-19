@@ -1,0 +1,1242 @@
+[
+  {
+    "name": "campagne_promo",
+    "description": "Modele dbt modele 'campagne_promo' (incremental), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "collection_summary_15_days",
+    "description": "Modele dbt modele 'collection_summary_15_days' (table), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "collection_summary_15_days_staging",
+    "description": "Modele dbt modele 'collection_summary_15_days_staging' (view), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "current_promo",
+    "description": "Modele dbt modele 'current_promo' (view), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "dim_clients",
+    "description": "[dimension|table|DAILY_ANALYSIS] Fiche client fiabilisée et enrichie; table DAILY_ANALYSIS.DIM_CLIENT. 1 ligne par id_client avec profils, ancienneté, dimensions résolues et libellés.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string",
+        "description": "Identifiant unique du client (clé primaire)."
+      },
+      "num_formulaire": {
+        "type": "string",
+        "description": "Dernier numéro de formulaire connu."
+      },
+      "est_actif": {
+        "type": "string",
+        "description": "1 si le client est en service (statut 4), sinon 0."
+      },
+      "date_en_service": {
+        "type": "string",
+        "description": "Date de mise en service du client."
+      },
+      "anciennete_jours": {
+        "type": "string",
+        "description": "Nombre de jours depuis la mise en service."
+      },
+      "anciennete_mois": {
+        "type": "string",
+        "description": "Nombre de mois complets depuis la mise en service."
+      },
+      "profil_initial_libelle": {
+        "type": "string",
+        "description": "Libellé du premier profil de consommation."
+      },
+      "profil_courant_libelle": {
+        "type": "string",
+        "description": "Libellé du profil de consommation actuel."
+      },
+      "type_client": {
+        "type": "string",
+        "description": "Phase / type de client (tiré du profil courant)."
+      },
+      "segment": {
+        "type": "string",
+        "description": "Segment commercial (tiré du profil courant)."
+      },
+      "sens_changement_profil": {
+        "type": "string",
+        "description": "upgrade / downgrade / stable."
+      },
+      "nb_changements_profil": {
+        "type": "string",
+        "description": "Nombre de fois que le profil a changé."
+      },
+      "categorie": {
+        "type": "string",
+        "description": "Libellé de la catégorie client."
+      },
+      "activite": {
+        "type": "string",
+        "description": "Libellé de l'activité du client."
+      },
+      "code_site": {
+        "type": "string",
+        "description": "Code du site de rattachement."
+      },
+      "village": {
+        "type": "string",
+        "description": "Village du site."
+      },
+      "zones": {
+        "type": "string",
+        "description": "Zone géographique du site."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "fct_clients_daily",
+    "description": "[modele|incremental|DAILY_ANALYSIS] Fact client journalier; table DAILY_ANALYSIS.FACT_CLIENTS_DAILY.\n",
+    "parameters": {
+      "date_transaction": {
+        "type": "string"
+      },
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "fct_commercial_daily",
+    "description": "[modele|incremental|DAILY_ANALYSIS] Sortie commerciale journalière (incremental, mois de closing), table DAILY_ANALYSIS.COMMERCIAL_DATA_DAILY.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "fct_commissions_super_go",
+    "description": "[modele|table|COMMERCIAL_DAILY] Commissions SUPER GO par village et mois (ex 20_suivi_super_go.sql)",
+    "parameters": {
+      "village": {
+        "type": "string"
+      },
+      "nb_ventes": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "fct_invoices_daily",
+    "description": "[modele|incremental|DAILY_ANALYSIS] Total TTC global par jour depuis fact_clients_daily, table DAILY_ANALYSIS.FACT_INVOICE_DAILY. Sert de contrôle distinct, sans jointure aux lignes par site afin d'éviter de répéter le total global. Construite depuis fact_clients_daily (FACT_CLIENTS_DAILY).\n",
+    "parameters": {
+      "date_transaction": {
+        "type": "string"
+      },
+      "montant_ttc_total": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "fct_sites_daily",
+    "description": "[modele|incremental|DAILY_ANALYSIS] Agrégat site x jour (incremental, mois de closing), table DAILY_ANALYSIS.FACT_SITES_DAILY. Construit depuis fact_clients_daily (FACT_CLIENTS_DAILY).\n",
+    "parameters": {
+      "date_transaction": {
+        "type": "string"
+      },
+      "fk_site": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_daily_enriched",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Fait journalier client enrichi des libelles de dimensions, sans agrégation; table COMMERCIAL_DAILY.client_day_enriched.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_dimensions",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.client_dims. Dimensions client via le golden record (client_master).\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_fiscal_daily",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Modèle expérimental de calcul fiscal intégré.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_master",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Golden record client : exactement 1 ligne par id_client. Combine la fiche dédupliquée avec l'historique des profils et des indicateurs dérivés (ancienneté, sens changement).\n",
+    "parameters": {
+      "id_client": {
+        "type": "string",
+        "description": "Identifiant unique du client (clé primaire)."
+      },
+      "fk_profil_conso_0": {
+        "type": "string",
+        "description": "Profil initial (premier de l'historique, sinon fiche)."
+      },
+      "fk_profil_conso": {
+        "type": "string",
+        "description": "Profil courant (dernier de l'historique, sinon fiche)."
+      },
+      "est_actif": {
+        "type": "string",
+        "description": "1 si id_statut_client = 4, sinon 0."
+      },
+      "anciennete_jours": {
+        "type": "string",
+        "description": "Nombre de jours depuis la mise en service."
+      },
+      "sens_changement_profil": {
+        "type": "string",
+        "description": "Direction du changement de profil : upgrade, downgrade ou stable."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_profile_history",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Historique temporel complet des profils de consommation par client. Chaque ligne = une période avec un profil donné. profil_rang=1 = initial, profil_rang_desc=1 = courant.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string",
+        "description": "Identifiant du client."
+      },
+      "fk_profil_conso": {
+        "type": "string",
+        "description": "Identifiant du profil de consommation."
+      },
+      "profil_depuis": {
+        "type": "string",
+        "description": "Date de début de validité du profil."
+      },
+      "profil_jusqua": {
+        "type": "string",
+        "description": "Date de fin de validité (NULL si profil courant)."
+      },
+      "profil_rang": {
+        "type": "string",
+        "description": "Rang chronologique ascendant (1 = premier profil)."
+      },
+      "profil_rang_desc": {
+        "type": "string",
+        "description": "Rang chronologique descendant (1 = profil courant)."
+      },
+      "est_profil_courant": {
+        "type": "string",
+        "description": "Flag 1/0 indiquant le profil actif."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_client_tax_cascade",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.tax_cascade. Tranches et taxes avant calcul des deltas; applique le taux communal DIA-302 à partir d'avril 2026.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_daily_client_activity",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.daily_activity. Activités au grain client/jour et dimensions.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_daily_transactions_preagg",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.tx_preagg. Transactions source préagrégées.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_depenses_enrichies",
+    "description": "[intermediaire|view|DAILY_ANALYSIS] Depenses tickets enrichies des frais divers agreges (montant_divers, isi_divers). Base unique de toutes les ecritures Sage.\n",
+    "parameters": {
+      "tickets_id": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_ecritures_sage_depenses",
+    "description": "[intermediaire|view|DAILY_ANALYSIS] Lignes d'ecritures Sage des depenses (ordres 1 a 10), generees par la macro ecritures_depenses_lignes() : plus aucune branche UNION copiee-collée.\n",
+    "parameters": {
+      "ordre": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_ecritures_sage_frais_general",
+    "description": "[intermediaire|view|DAILY_ANALYSIS] Lignes d'ecritures Sage des frais generaux (ordres 11, 14, 17).",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_ecritures_sage_frais_village",
+    "description": "[intermediaire|view|DAILY_ANALYSIS] Lignes d'ecritures Sage des frais par village (ordres 12 a 16).",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_frais_totaux_tickets",
+    "description": "[intermediaire|view|DAILY_ANALYSIS] Total des frais de transfert et de retrait par ticket.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_monthly_client_totals",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.monthly_cumul. Cumuls au grain client/jour.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_transaction_client_mapping",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Rattachement fiable des transactions aux clients avec traçabilité. Priorité : num_formulaire, puis id_client direct. Chaque ligne porte un match_type et match_quality.\n",
+    "parameters": {
+      "id_client_resolved": {
+        "type": "string",
+        "description": "Identifiant du client résolu après rattachement."
+      },
+      "match_type": {
+        "type": "string",
+        "description": "Mode de rattachement : formulaire, id_direct ou orphelin."
+      },
+      "match_quality": {
+        "type": "string",
+        "description": "Qualité du rattachement : ok, conflit ou orphelin."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "int_transactions_enriched",
+    "description": "[intermediaire|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.tx_enriched. Transactions enrichies via transaction_client_mapping (rattachement fiable).\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_base_prospects_mr",
+    "description": "[mart|table|COMMERCIAL_DAILY] Base prospects a recontacter (ex 11)",
+    "parameters": {
+      "clientnumber": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_congelo_suivi_conso",
+    "description": "[mart|table|COMMERCIAL_DAILY] Consommations des clients CONGELO GO (ex 23)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_conso_msisdn_clients",
+    "description": "[mart|table|ACTION_MARKETING] Transactions des numeros cashpoints, rattachees aux clients (ex 26)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_conso_villages",
+    "description": "[mart|table|ACTION_MARKETING] Revenus par village hors profils kit (ex 26)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_daily_duo",
+    "description": "[mart|table|PROMOTIONAL_CAMPAIGN] Campagne DUO avec bonus delai visite-achat (ex 26)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      },
+      "campagne": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_daily_funnel",
+    "description": "[mart|incremental|COMMERCIAL_DAILY] Funnel prospects par score de debut de mois (ex 13)",
+    "parameters": {
+      "jour": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_daily_prospects",
+    "description": "[mart|incremental|COMMERCIAL_DAILY] Repartition quotidienne des prospects par site (ex 13)",
+    "parameters": {
+      "jour": {
+        "type": "string"
+      },
+      "prospects": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_daily_ventes",
+    "description": "[mart|incremental|COMMERCIAL_DAILY] Ventes issues des prospects par origine (ex 13)",
+    "parameters": {
+      "origine_vente": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_decim_campaign",
+    "description": "[mart|table|PROMOTIONAL_CAMPAIGN] Campagne DECIM rentree (ex 26)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_ecritures_sage_depenses",
+    "description": "[mart|view|DAILY_ANALYSIS] Ecritures Sage finales des depenses tickets : code journal (MVOLA7/8/32), compte cash de contrepartie et axe analytique deduits. Modele de sortie pour l'export comptable.\n",
+    "parameters": {
+      "tickets_id": {
+        "type": "string"
+      },
+      "ordre": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_ecritures_sage_frais_general",
+    "description": "[mart|view|DAILY_ANALYSIS] Ecritures Sage finales des frais generaux : code journal et compte cash deduits.\n",
+    "parameters": {
+      "tickets_id": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_ecritures_sage_frais_village",
+    "description": "[mart|view|DAILY_ANALYSIS] Ecritures Sage finales des frais par village (ordres 12 a 16) : code journal, compte cash et axe analytique deduits, repartition des frais par ticket (montant_frais).\n",
+    "parameters": {
+      "tickets_id": {
+        "type": "string"
+      },
+      "ordre": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_frais_montant_total",
+    "description": "[mart|view|DAILY_ANALYSIS] Montant total des frais par ticket (vue de sortie FINANCES).",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_prospects_ventes_village_date",
+    "description": "[mart|incremental|COMMERCIAL_PROSPECTION] Sorties de stock par village et jour (ex 11)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_sage_export_output",
+    "description": "[mart|view|DAILY_ANALYSIS] Export Sage final (sage_export_output) : union des frais generaux, frais par village et depenses tickets, avec libelle prefixe \"FRAIS\" selon la regle du fichier 27 original.\n",
+    "parameters": {
+      "tickets_id": {
+        "type": "string"
+      },
+      "ordre": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_suivi_conso_msisdn",
+    "description": "[mart|table|ACTION_MARKETING] Consommation par numero cashpoint avec revenus village (ex 26)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_super_go_daily_sub",
+    "description": "[mart|table|COMMERCIAL_DAILY] Courbe quotidienne des souscriptions SUPER GO, cumulee (ex 20)",
+    "parameters": {
+      "jour": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_super_go_mes",
+    "description": "[mart|table|COMMERCIAL_DAILY] Mises en service SUPER GO par village (ex 20)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_super_go_sub_village",
+    "description": "[mart|table|COMMERCIAL_DAILY] Souscriptions SUPER GO par village (ex 20)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "mart_super_go_suivi",
+    "description": "[mart|table|COMMERCIAL_DAILY] Objectifs vs realisations SUPER GO (ventes, MES) (ex 20)",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "payment_schedule",
+    "description": "Modele dbt modele 'payment_schedule' (table), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "payment_schedule_staging",
+    "description": "Modele dbt modele 'payment_schedule_staging' (table), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "pricing",
+    "description": "Modele dbt modele 'pricing' (table), schema PROMOTIONAL_CAMPAIGN. Parametres = colonnes de sortie. Renvoie les lignes correspondantes du DWH.",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_clients",
+    "description": "[staging|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.clients. Fiches clients dédupliquées (1 ligne par id_client).\n",
+    "parameters": {
+      "id_client": {
+        "type": "string",
+        "description": "Identifiant unique du client (clé primaire après déduplication)."
+      },
+      "num_formulaire": {
+        "type": "string",
+        "description": "Numéro de formulaire le plus récent du client."
+      },
+      "date_en_service": {
+        "type": "string",
+        "description": "Date de mise en service du client."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_cours_change",
+    "description": "[staging|view|COMMERCIAL_DAILY] Cours de change mensuel deduplique (1 ligne par fk_date).",
+    "parameters": {
+      "fk_date": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_depenses_tickets",
+    "description": "[staging|view|DAILY_ANALYSIS] Depenses GLPI par ticket et village : tickets valides joints aux villages, categories et types de depense. Vue dans la base FINANCES.\n",
+    "parameters": {
+      "id": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_activites_upya",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des activites client deduplique.",
+    "parameters": {
+      "id_activite": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_annee_client",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des annees client deduplique.",
+    "parameters": {
+      "id_annee": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_budget_energy",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des tranches de budget energie deduplique.",
+    "parameters": {
+      "id_budget": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_categories",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des categories client deduplique.",
+    "parameters": {
+      "id_categorie": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_mois",
+    "description": "[staging|view|COMMERCIAL_DAILY] Calendrier des mois de cloture deduplique (1 ligne par closing_month_wl). Reutilisable par tous les models qui joignent le referentiel DIM_MOIS.\n",
+    "parameters": {
+      "closing_month_wl": {
+        "type": "string"
+      },
+      "id_mois": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_phases_deploy",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des phases de deploiement deduplique (1 ligne par id_phase).",
+    "parameters": {
+      "id_phase": {
+        "type": "string"
+      },
+      "libelle_phase": {
+        "type": "string",
+        "description": "Libelle de la phase (ex. 3A, 3B)."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_profils_conso",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des profils de consommation deduplique.",
+    "parameters": {
+      "id_profil": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_dim_sites",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel dimensionnel des sites (DIM_SITES) deduplique, avec cles fk_zone et fk_phase.",
+    "parameters": {
+      "id_site": {
+        "type": "string"
+      },
+      "fk_phase": {
+        "type": "string",
+        "description": "Cle etrangere vers stg_dim_phases_deploy."
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_frais_divers_tickets",
+    "description": "[staging|view|DAILY_ANALYSIS] Frais divers agreges par ticket et village (source GLPI).",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_profils_conso",
+    "description": "[staging|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.profiles. Historique des profils typé.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_promotions",
+    "description": "[staging|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.promos. Campagnes promotionnelles typées.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_sites",
+    "description": "[staging|view|COMMERCIAL_DAILY] Referentiel des sites deduplique (1 ligne par id_site).",
+    "parameters": {
+      "id_site": {
+        "type": "string"
+      },
+      "code_site": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "stg_transactions",
+    "description": "[staging|table|COMMERCIAL_DAILY] Table COMMERCIAL_DAILY.tx_day. Transactions journalières typées.\n",
+    "parameters": {
+      "id_client": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  {
+    "name": "run_adv",
+    "description": "Run-operation dbt : lance le traitement dwh 'adv' via dbt run-operation run_adv.",
+    "parameters": {},
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_calcul_commissions",
+    "description": "Run-operation dbt : lance le traitement dwh 'calcul commissions' via dbt run-operation run_calcul_commissions. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_coupons_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'coupons' via dbt run-operation run_coupons_tables. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_daily_conso_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'daily conso' via dbt run-operation run_daily_conso_tables. Arguments : date_fin, etape.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      },
+      "etape": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_daily_reports",
+    "description": "Run-operation dbt : lance le traitement dwh 'daily reports' via dbt run-operation run_daily_reports.",
+    "parameters": {},
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_daily_visites_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'daily visites' via dbt run-operation run_daily_visites_tables. Arguments : date_fin, etape.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      },
+      "etape": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_echeancier_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'echeancier' via dbt run-operation run_echeancier_tables. Arguments : periode, date_fin.",
+    "parameters": {
+      "periode": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_fact_sites_tours",
+    "description": "Run-operation dbt : lance le traitement dwh 'fact sites tours' via dbt run-operation run_fact_sites_tours. Arguments : periode.",
+    "parameters": {
+      "periode": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_historique_palier",
+    "description": "Run-operation dbt : lance le traitement dwh 'historique palier' via dbt run-operation run_historique_palier. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_liste_prospects_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'liste prospects' via dbt run-operation run_liste_prospects_tables. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_maj_clients_inactifs",
+    "description": "Run-operation dbt : lance le traitement dwh 'maj clients inactifs' via dbt run-operation run_maj_clients_inactifs. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_maj_debut_mois",
+    "description": "Run-operation dbt : lance le traitement dwh 'maj debut mois' via dbt run-operation run_maj_debut_mois.",
+    "parameters": {},
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_migration_flag",
+    "description": "Run-operation dbt : lance le traitement dwh 'migration flag' via dbt run-operation run_migration_flag. Arguments : date_debut, date_fin.",
+    "parameters": {
+      "date_debut": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_new_fact_client",
+    "description": "Run-operation dbt : lance le traitement dwh 'new fact client' via dbt run-operation run_new_fact_client. Arguments : date_debut, date_fin.",
+    "parameters": {
+      "date_debut": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_new_fact_sites",
+    "description": "Run-operation dbt : lance le traitement dwh 'new fact sites' via dbt run-operation run_new_fact_sites.",
+    "parameters": {},
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_new_fiches_clients",
+    "description": "Run-operation dbt : lance le traitement dwh 'new fiches clients' via dbt run-operation run_new_fiches_clients. Arguments : date_debut, date_fin.",
+    "parameters": {
+      "date_debut": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_notifications_upgrade_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'notifications upgrade' via dbt run-operation run_notifications_upgrade_tables. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_recouvrement_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'recouvrement' via dbt run-operation run_recouvrement_tables. Arguments : periode, date_fin.",
+    "parameters": {
+      "periode": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_suivi_produit_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'suivi produit' via dbt run-operation run_suivi_produit_tables. Arguments : produit, date_fin.",
+    "parameters": {
+      "produit": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_suivi_produits_complet",
+    "description": "Run-operation dbt : lance le traitement dwh 'suivi produits complet' via dbt run-operation run_suivi_produits_complet. Arguments : date_fin.",
+    "parameters": {
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_suivi_promo_complet",
+    "description": "Run-operation dbt : lance le traitement dwh 'suivi promo complet' via dbt run-operation run_suivi_promo_complet. Arguments : periode, date_fin.",
+    "parameters": {
+      "periode": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_suivi_promo_tables",
+    "description": "Run-operation dbt : lance le traitement dwh 'suivi promo' via dbt run-operation run_suivi_promo_tables. Arguments : periode, date_fin.",
+    "parameters": {
+      "periode": {
+        "type": "string"
+      },
+      "date_fin": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  },
+  {
+    "name": "run_suivi_stock",
+    "description": "Run-operation dbt : lance le traitement dwh 'suivi stock' via dbt run-operation run_suivi_stock. Arguments : date_jour.",
+    "parameters": {
+      "date_jour": {
+        "type": "string"
+      }
+    },
+    "returns": {
+      "type": "string"
+    }
+  }
+]
